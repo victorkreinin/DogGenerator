@@ -9,6 +9,7 @@ import { DogService } from './dog.service';
 export class AppComponent {
   title = 'DogGenerator';
   imageUrl?: string;
+  private errorImgUrl = 'https://img.icons8.com/color/48/error--v1.png';
 
   constructor(private dogService: DogService) {}
 
@@ -17,7 +18,7 @@ export class AppComponent {
       next: url => this.imageUrl = url,
       error: (err) => {
         console.error("Ultimate error, " + err);
-        this.imageUrl = err;
+        this.imageUrl = this.errorImgUrl;
       }
     });
   }

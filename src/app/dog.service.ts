@@ -11,8 +11,7 @@ interface DogApiResponse {
 
 @Injectable({ providedIn: 'root' })
 export class DogService {
-  private readonly API = 'https://dogg.ceo/api/breeds/image/random';
-  private errorImgUrl = 'https://img.icons8.com/color/48/error--v1.png';
+  private readonly API = 'https://dog.ceo/api/breeds/image/random';
 
   constructor(private http: HttpClient, private cachingService: BaseDataCachingService) {}
 
@@ -21,7 +20,8 @@ export class DogService {
         map(resp => resp.message),
         catchError(error => {
             console.error(error);
-            return throwError(() => of(this.errorImgUrl)); // Pass it up to the caller
+             throw new Error(error);
+            //return throwError(() => of(this.errorImgUrl)); // Pass it up to the caller
         })
     );
   }

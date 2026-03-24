@@ -14,7 +14,7 @@ import { BaseDataCachingService } from './base-data-caching.service';
     BrowserModule,
     HttpClientModule
   ],
-  providers: [BaseDataCachingService], //[CacheInterceptor], //[],
+  providers: [], //[CacheInterceptor], //[],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

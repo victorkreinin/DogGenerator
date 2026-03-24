@@ -3,7 +3,9 @@ import { Injectable } from "@angular/core";
 import { Observable, EMPTY, tap, of, catchError, throwError, map, finalize, shareReplay } from "rxjs";
 import { DogResponse } from "./dog.model";
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class BaseDataCachingService {
     constructor(private http: HttpClient) {}
 
